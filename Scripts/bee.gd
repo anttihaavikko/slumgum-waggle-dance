@@ -4,8 +4,10 @@ class_name Bee extends Node2D
 # crab spiders
 # beewolves (wasp)
 # songs
+# box help
 #
 # speed boost
+# better movement
 #
 # shrike - impale
 # bee-eater - metamorphosis, took pity
@@ -41,6 +43,7 @@ class_name Bee extends Node2D
 @export var charging_humm: AudioStreamPlayer2D
 @export var double_tap: DoubleTabDetect
 @export var swinger: Swinger
+@export var tooltip_help: Control
 
 var thrust = 1.5
 var turning = 1.0
@@ -395,6 +398,7 @@ func _process(delta) -> void:
 		body.apply_torque(sin(time * 2) * 500000 * delta)
 		wings.speed_scale = 3.0
 		return
+	tooltip_help.visible = Main.singleton.input_detection.using_pad and not inventory.current().is_empty()
 	if Engine.time_scale > 1: return
 	var limit := 10.0
 	var look_mod = (limit - clamp(body.linear_velocity.length(), 0, limit)) / limit

@@ -262,6 +262,7 @@
 [ext_resource type="Texture2D" uid="uid://7f1anbwmb43l" path="res://Sprites/hint_teleports.png" id="226_gqipy"]
 [ext_resource type="Texture2D" uid="uid://ciue25yyu1e03" path="res://Sprites/a_btn.png" id="233_vhoi0"]
 [ext_resource type="PackedScene" uid="uid://bd7jj35q01jh0" path="res://_Starter/Scenes/options_menu.tscn" id="241_jmisg"]
+[ext_resource type="Texture2D" uid="uid://cm3eepbih040j" path="res://Sprites/y_btn.png" id="242_yv31h"]
 [ext_resource type="Script" uid="uid://cchf6omhhy18c" path="res://_Starter/Scripts/double_tab_detect.gd" id="244_ddyu8"]
 [ext_resource type="Script" uid="uid://d0b6lvtks1g0" path="res://Scripts/tailor.gd" id="245_tl5jb"]
 [ext_resource type="Script" uid="uid://dlnqjbx3tiun" path="res://Scripts/hat_part.gd" id="246_gckwj"]
@@ -2164,7 +2165,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Bee" type="Node2D" parent="." unique_id=2060944565 node_paths=PackedStringArray("body", "lander", "wings", "inventory", "tools", "hands", "health", "energy", "item", "cam", "builder", "face", "crosses", "visuals", "leg_container", "core_remote", "hands_wrap", "heal_particles", "face_mover", "buzz", "charge_particles", "charging_humm", "double_tap", "swinger")]
+[node name="Bee" type="Node2D" parent="." unique_id=2060944565 node_paths=PackedStringArray("body", "lander", "wings", "inventory", "tools", "hands", "health", "energy", "item", "cam", "builder", "face", "crosses", "visuals", "leg_container", "core_remote", "hands_wrap", "heal_particles", "face_mover", "buzz", "charge_particles", "charging_humm", "double_tap", "swinger", "tooltip_help")]
 z_index = 5
 position = Vector2(597, -419)
 script = ExtResource("1_8gbba")
@@ -2194,6 +2195,7 @@ charge_particles = NodePath("Body/Charge Particles")
 charging_humm = NodePath("Body/Charging")
 double_tap = NodePath("../DoubleTabDetect")
 swinger = NodePath("Body/Body Sprite/Hands Wrap/Hands/Aligner/Swinger")
+tooltip_help = NodePath("../HUD/Frame/Tooltip Help")
 
 [node name="Body" type="RigidBody2D" parent="Bee" unique_id=617439204 node_paths=PackedStringArray("bee")]
 collision_layer = 5
@@ -3117,6 +3119,27 @@ text = "[img=30]res://Sprites/lb.png[/img] open build menu, [img=30]res://Sprite
  [img=25]res://Sprites/dpad_sides.png[/img] rotate, [img=30]res://Sprites/dpad_down.png[/img] destroy piece,
 [img=30]res://Sprites/dpad_up.png[/img] no snapping"
 horizontal_alignment = 1
+
+[node name="Tooltip Help" type="TextureRect" parent="HUD/Frame" unique_id=262984832]
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 0
+offset_left = 175.0
+offset_top = 256.0
+offset_right = 201.0
+offset_bottom = 285.3913
+texture = ExtResource("242_yv31h")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/Frame/Tooltip Help" unique_id=1155720699]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 2.0
+offset_right = 241.0
+offset_bottom = 41.0
+theme = ExtResource("36_hdf80")
+theme_override_font_sizes/normal_font_size = 17
+text = "INFO"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="HUD" unique_id=1161880959]
 visible = false
