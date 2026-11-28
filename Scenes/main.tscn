@@ -3523,6 +3523,7 @@ layout_mode = 2
 text = "SLEEP 8 HOURS"
 
 [node name="Box Window" parent="HUD" unique_id=194614062 instance=ExtResource("57_lx3vj")]
+visible = false
 offset_left = 225.0
 offset_top = -371.0
 offset_right = 594.0
@@ -3691,7 +3692,6 @@ slot_prefab = ExtResource("20_hibaj")
 manager = NodePath("../../../../../ItemManager")
 
 [node name="Preview Window" parent="HUD" unique_id=275815913 instance=ExtResource("57_lx3vj")]
-visible = false
 offset_left = 189.0
 offset_top = -372.0
 offset_right = 595.0
