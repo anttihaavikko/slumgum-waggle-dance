@@ -252,6 +252,7 @@
 [ext_resource type="Texture2D" uid="uid://bgrkqovwopksn" path="res://Sprites/mine-spot.png" id="175_w32ys"]
 [ext_resource type="AudioStream" uid="uid://bl0ieoxygc4fk" path="res://Sounds/charging.wav" id="177_g2ehk"]
 [ext_resource type="Script" uid="uid://c225t4671hx8s" path="res://Scripts/hat.gd" id="181_6looh"]
+[ext_resource type="Texture2D" uid="uid://ryuwxsjox5a5" path="res://Sprites/cape.png" id="183_ic5ri"]
 [ext_resource type="Texture2D" uid="uid://bkmvrxkchngim" path="res://Sprites/hat_string.png" id="183_o48hj"]
 [ext_resource type="Texture2D" uid="uid://cxp054wm1xg30" path="res://Sprites/brush-icon.png" id="183_xnck3"]
 [ext_resource type="Texture2D" uid="uid://c580cecm6ccex" path="res://Sprites/elec.png" id="193_8lmbg"]
@@ -1164,6 +1165,14 @@ _data = {
 &"flap": SubResource("Animation_hptm8")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ic5ri"]
+shader = ExtResource("102_b4mik")
+shader_parameter/amount = 10.0
+shader_parameter/frequency = 0.0
+shader_parameter/speed = 9.0
+shader_parameter/flip = true
+shader_parameter/world_amount = 1.0
+
 [sub_resource type="Shader" id="Shader_gax0l"]
 code = "shader_type canvas_item;
 
@@ -1532,6 +1541,77 @@ recipe = Dictionary[int, int]({
 20: 2
 })
 offset = Vector2(0, -10)
+metadata/_custom_type_script = "uid://dlnqjbx3tiun"
+
+[sub_resource type="Resource" id="Resource_eoht1"]
+script = ExtResource("246_gckwj")
+title = "White Pollen Cape"
+slot = 3
+sprite = ExtResource("183_ic5ri")
+recipe = Dictionary[int, int]({
+1: 10,
+19: 2
+})
+metadata/_custom_type_script = "uid://dlnqjbx3tiun"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ic5ri"]
+load_path = "res://.godot/imported/cape.png-a72b1431be52f8e400e6cc5af19584bb.ctex"
+
+[sub_resource type="Resource" id="Resource_vu6bj"]
+script = ExtResource("246_gckwj")
+title = "Yellow Pollen Cape"
+slot = 3
+color = Color(1, 0.7294118, 0.28627452, 1)
+sprite = SubResource("CompressedTexture2D_ic5ri")
+recipe = Dictionary[int, int]({
+1: 10,
+19: 2
+})
+metadata/_custom_type_script = "uid://dlnqjbx3tiun"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yv31h"]
+load_path = "res://.godot/imported/cape.png-a72b1431be52f8e400e6cc5af19584bb.ctex"
+
+[sub_resource type="Resource" id="Resource_bhiq7"]
+script = ExtResource("246_gckwj")
+title = "Green Pollen Cape"
+slot = 3
+color = Color(0.1254902, 0.6392157, 0.61960787, 1)
+sprite = SubResource("CompressedTexture2D_yv31h")
+recipe = Dictionary[int, int]({
+1: 10,
+19: 2
+})
+metadata/_custom_type_script = "uid://dlnqjbx3tiun"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hapm4"]
+load_path = "res://.godot/imported/cape.png-a72b1431be52f8e400e6cc5af19584bb.ctex"
+
+[sub_resource type="Resource" id="Resource_wrxlp"]
+script = ExtResource("246_gckwj")
+title = "Red Pollen Cape"
+slot = 3
+color = Color(0.9372549, 0.35686275, 0.35686275, 1)
+sprite = SubResource("CompressedTexture2D_hapm4")
+recipe = Dictionary[int, int]({
+1: 10,
+19: 2
+})
+metadata/_custom_type_script = "uid://dlnqjbx3tiun"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hku2t"]
+load_path = "res://.godot/imported/cape.png-a72b1431be52f8e400e6cc5af19584bb.ctex"
+
+[sub_resource type="Resource" id="Resource_wlyrk"]
+script = ExtResource("246_gckwj")
+title = "Dark Pollen Cape"
+slot = 3
+color = Color(0.13725491, 0, 0.11764706, 1)
+sprite = SubResource("CompressedTexture2D_hku2t")
+recipe = Dictionary[int, int]({
+1: 10,
+19: 2
+})
 metadata/_custom_type_script = "uid://dlnqjbx3tiun"
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_b05pg"]
@@ -2167,6 +2247,14 @@ scale = Vector2(0.842817, 0.842817)
 texture = ExtResource("7_ynf5e")
 offset = Vector2(38, -19)
 
+[node name="Cape" type="Sprite2D" parent="Bee/Body" unique_id=1747731904]
+visible = false
+material = SubResource("ShaderMaterial_ic5ri")
+position = Vector2(-10, -57)
+scale = Vector2(1.1052444, 1.1052444)
+texture = ExtResource("183_ic5ri")
+offset = Vector2(2, 96)
+
 [node name="LiveLimb" type="Line2D" parent="Bee/Body" unique_id=1119725993 node_paths=PackedStringArray("target")]
 position = Vector2(54, 92)
 points = PackedVector2Array(0, 0, 40.9599, 28.675568, 16, 71.99997)
@@ -2249,7 +2337,7 @@ position = Vector2(-34, -153)
 texture = ExtResource("9_6iyac")
 flip_h = true
 
-[node name="Hat" type="Node2D" parent="Bee/Body/Body Sprite" unique_id=967549259 node_paths=PackedStringArray("feelers", "main_sprite", "feather", "string_sprite")]
+[node name="Hat" type="Node2D" parent="Bee/Body/Body Sprite" unique_id=967549259 node_paths=PackedStringArray("feelers", "main_sprite", "feather", "string_sprite", "cape", "bee")]
 visible = false
 position = Vector2(-3, -91)
 script = ExtResource("181_6looh")
@@ -2259,6 +2347,8 @@ feather = NodePath("Feather")
 string_sprite = NodePath("String")
 colors = Array[Color]([Color(1, 0.7294118, 0.28627452, 1), Color(0.9372549, 0.35686275, 0.35686275, 1), Color(0.1254902, 0.6392157, 0.61960787, 1), Color(0.3647059, 0.3647059, 0.3647059, 1), Color(1, 1, 1, 1)])
 feathers = Array[Texture2D]([ExtResource("127_kt6vk"), ExtResource("129_rbkdr"), ExtResource("133_37usx"), ExtResource("131_qays4")])
+cape = NodePath("../../Cape")
+bee = NodePath("../../..")
 
 [node name="Feather" type="Sprite2D" parent="Bee/Body/Body Sprite/Hat" unique_id=1618158211]
 visible = false
@@ -3345,7 +3435,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 script = ExtResource("245_tl5jb")
-recipes = Array[ExtResource("246_gckwj")]([SubResource("Resource_tl5jb"), SubResource("Resource_ic5ri"), SubResource("Resource_rwfnq"), SubResource("Resource_gckwj"), SubResource("Resource_h186a"), SubResource("Resource_wtlgf"), SubResource("Resource_dorq1"), SubResource("Resource_ugo8c"), SubResource("Resource_mv3pa"), SubResource("Resource_lpg44"), SubResource("Resource_x8wul"), SubResource("Resource_yv31h"), SubResource("Resource_6ecqq"), SubResource("Resource_if84k"), SubResource("Resource_xy8ya"), SubResource("Resource_m7bcm"), SubResource("Resource_nh8i1"), SubResource("Resource_gxnpd"), SubResource("Resource_saeuq"), SubResource("Resource_u7f2x"), SubResource("Resource_nf1h2"), SubResource("Resource_npckp"), SubResource("Resource_y1gki"), SubResource("Resource_x8pim")])
+recipes = Array[ExtResource("246_gckwj")]([SubResource("Resource_tl5jb"), SubResource("Resource_ic5ri"), SubResource("Resource_rwfnq"), SubResource("Resource_gckwj"), SubResource("Resource_h186a"), SubResource("Resource_wtlgf"), SubResource("Resource_dorq1"), SubResource("Resource_ugo8c"), SubResource("Resource_mv3pa"), SubResource("Resource_lpg44"), SubResource("Resource_x8wul"), SubResource("Resource_yv31h"), SubResource("Resource_6ecqq"), SubResource("Resource_if84k"), SubResource("Resource_xy8ya"), SubResource("Resource_m7bcm"), SubResource("Resource_nh8i1"), SubResource("Resource_gxnpd"), SubResource("Resource_saeuq"), SubResource("Resource_u7f2x"), SubResource("Resource_nf1h2"), SubResource("Resource_npckp"), SubResource("Resource_y1gki"), SubResource("Resource_x8pim"), SubResource("Resource_eoht1"), SubResource("Resource_vu6bj"), SubResource("Resource_bhiq7"), SubResource("Resource_wrxlp"), SubResource("Resource_wlyrk")])
 button_prefab = ExtResource("50_2daye")
 preview = NodePath("../../../../../../Preview Window/Preview")
 scroller = NodePath("../../..")

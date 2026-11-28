@@ -317,6 +317,7 @@ func update_hat():
 	hat.feelers.visible = not hat.visible
 	hat.string_sprite.visible = data.hat_parts[1] != ""
 	hat.feather.visible = data.hat_parts[2] != ""
+	hat.cape.visible = data.hat_parts[3] != ""
 	if not hat.visible and (hat.string_sprite.visible or hat.feather.visible):
 		pop("CAN'T WEAR ACCESSORIES WITHOUT A HAT")
 	for id in data.hat_parts:
@@ -331,6 +332,9 @@ func update_hat():
 			hat.string_sprite.position = hat.string_pos + hat_part.offset
 		if hat_part.slot == 2:
 			hat.feather.texture = hat_part.sprite
+		if hat_part.slot == 3:
+			hat.cape.self_modulate = hat_part.color
+			hat.cape.texture = hat_part.sprite
 
 func is_wearing(hp: HatPart) -> bool:
 	return data.hat_parts.has(hp.resource_scene_unique_id)

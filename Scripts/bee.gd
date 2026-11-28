@@ -218,8 +218,9 @@ func create_spring_core():
 	if spring_core: spring_core.queue_free()
 	spring_core = spring_core_prefab.instantiate() as SpringCore
 	spring_core.position = to_local(body.global_position)
-	await get_tree().process_frame
+	# await get_tree().process_frame
 	add_child(spring_core)
+	# await get_tree().create_timer(0.1).timeout
 	core_remote.remote_path = spring_core.core.get_path()
 
 func throw(prefab: PackedScene):
