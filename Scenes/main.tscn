@@ -4359,9 +4359,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 34.0
+offset_left = 23.0
 offset_top = 32.0
-offset_right = -32.0
+offset_right = -17.0
 offset_bottom = -38.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -4382,12 +4382,12 @@ The [color=#FFBA49]game[/color] was made [color=#FFBA49]entirely[/color] by me, 
 [font_size=40][color=#FFBA49]Ambient sounds:[/color][/font_size]
 [font_size=10][br][/font_size]AMBForst_Late Spring.A Quiet Forest Edge.Hot.Sunny.Birds.Mosquitoes 2_EM
 by [color=#FFBA49]newlocknew[/color]
-https://freesound.org/s/856018/
+[url]https://freesound.org/s/856018/[/url]
 License: Creative Commons 0
 
 amb_forest_night.wav
 by [color=#FFBA49]Dokuta_Gerovv[/color]
-https://freesound.org/s/662095/
+[url]https://freesound.org/s/662095/[/url]
 License: Creative Commons 0
 "
 
