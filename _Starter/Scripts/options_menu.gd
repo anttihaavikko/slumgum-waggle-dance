@@ -46,6 +46,8 @@ func toggled(state: bool):
 		get_viewport().gui_release_focus()
 	if not state: await get_tree().create_timer(duration).timeout
 	container.visible = state
+	if extra_panel and extra_panel.open:
+		extra_panel.toggle()
 
 func changed(_val):
 	AudioServer.set_bus_volume_linear(1, music.value * 2)
@@ -63,8 +65,6 @@ func get_camera_zoom() -> Vector2:
 func button_toggle():
 	if not can_toggle: return
 	super.toggle()
-	if extra_panel and extra_panel.open:
-		extra_panel.toggle()
 	saver.save(data)
 
 func _input(_event):

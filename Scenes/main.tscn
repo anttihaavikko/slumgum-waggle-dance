@@ -270,6 +270,7 @@
 [ext_resource type="Texture2D" uid="uid://bo6ine1ry8f0x" path="res://Sprites/logo_g_fill.png" id="248_gqipy"]
 [ext_resource type="Texture2D" uid="uid://cmywygdkr0l7x" path="res://Sprites/hat_ribbon.png" id="248_x8wul"]
 [ext_resource type="Texture2D" uid="uid://cr2cqna23jcrb" path="res://Sprites/logo_rect.png" id="249_ul0h4"]
+[ext_resource type="Script" uid="uid://cljxpxo8sqbx0" path="res://_Starter/Scripts/sliding_panel.gd" id="263_rwfnq"]
 
 [sub_resource type="Gradient" id="Gradient_sasc4"]
 offsets = PackedFloat32Array(0, 0.08639706, 0.5459559, 0.68014705)
@@ -1656,7 +1657,7 @@ notifications = NodePath("../HUD/Notifications")
 door_hints = Array[Texture2D]([ExtResource("4_fnc5k"), ExtResource("5_658pa"), ExtResource("6_gax0l"), null])
 tooltip = NodePath("../HUD/Tooltip")
 input_detection = NodePath("../Input Detection")
-buttons = [NodePath("../HUD/Bed Window/Bed/VBoxContainer/Morning"), NodePath("../HUD/Bed Window/Bed/VBoxContainer/Eight"), NodePath("../HUD/OptionsMenu/Toggler"), NodePath("../HUD/Fullscreen Button"), NodePath("../HUD/Play Button")]
+buttons = [NodePath("../HUD/Bed Window/Bed/VBoxContainer/Morning"), NodePath("../HUD/Bed Window/Bed/VBoxContainer/Eight"), NodePath("../HUD/OptionsMenu/Toggler"), NodePath("../HUD/Fullscreen Button"), NodePath("../HUD/Control/Play Button")]
 options = NodePath("../HUD/OptionsMenu")
 hat = NodePath("../Bee/Body/Body Sprite/Hat")
 tailor = NodePath("../HUD/Tailor Window/Tailor/ScrollContainer/MarginContainer/VBoxContainer/Crafter")
@@ -1669,7 +1670,7 @@ reset_delay = 0.2
 [node name="Starter" type="Node" parent="." unique_id=1938895741 node_paths=PackedStringArray("hud", "start_button", "logo", "cam", "settings", "queen", "bars")]
 script = ExtResource("7_k7w2v")
 hud = NodePath("../HUD/Frame")
-start_button = NodePath("../HUD/Play Button")
+start_button = NodePath("../HUD/Control/Play Button")
 logo = NodePath("../HUD/Logo")
 cam = NodePath("../Bee/Body/Main Camera")
 settings = NodePath("../HUD/OptionsMenu")
@@ -4152,21 +4153,106 @@ bbcode_enabled = true
 text = "[wave] Antti Haavikko presents"
 scroll_active = false
 
-[node name="OptionsMenu" parent="HUD" unique_id=292896132 node_paths=PackedStringArray("cam") instance=ExtResource("241_jmisg")]
+[node name="OptionsMenu" parent="HUD" unique_id=292896132 node_paths=PackedStringArray("extra_panel", "cam") instance=ExtResource("241_jmisg")]
+extra_panel = NodePath("../Credits Panel")
 cam = NodePath("../../Bee/Body/Main Camera")
+
+[node name="Credits" parent="HUD/OptionsMenu/Border/MarginContainer/Fill/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(292896132, 293655345) index="14" unique_id=429156582 instance=ExtResource("50_2daye")]
+layout_mode = 2
+text = "CREDITS"
 
 [node name="Toggler" parent="HUD/OptionsMenu" index="1" unique_id=235555021]
 offset_right = -31.0
 
-[node name="Play Button" parent="HUD" unique_id=1800811398 instance=ExtResource("50_2daye")]
+[node name="Credits Panel" type="Control" parent="HUD" unique_id=2067708496]
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 524.0
+grow_vertical = 2
+script = ExtResource("263_rwfnq")
+direction = Vector2(-1, 0)
+metadata/_custom_type_script = "uid://cljxpxo8sqbx0"
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Credits Panel" unique_id=563226575]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Credits Panel/ColorRect" unique_id=245603993]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_right = 10
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Credits Panel/ColorRect/MarginContainer" unique_id=506365044]
+layout_mode = 2
+color = Color(0.13725491, 0, 0.11764706, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/Credits Panel/ColorRect/MarginContainer/ColorRect" unique_id=551728917]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("36_hdf80")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Credits
+
+The game was made entirely by me, Antti Haavikko. And that includes code, art, music and sounds (with the two exceptions listed below). 
+
+Tools used:
+- Godot 4.7.1
+- Zed Editor
+- Affinity Designer
+- Logic Pro
+- [url=https://killedbyapixel.github.io/ZzFX/]ZzFX[/url]
+
+AMBForst_Late Spring.A Quiet Forest Edge.Hot.Sunny.Birds.Mosquitoes 2_EM
+by newlocknew
+https://freesound.org/s/856018/
+License: Creative Commons 0
+
+amb_forest_night.wav
+by Dokuta_Gerovv
+https://freesound.org/s/662095/
+License: Creative Commons 0
+"
+
+[node name="Control" type="Control" parent="HUD" unique_id=1582115189]
+custom_minimum_size = Vector2(351.67, 0)
+layout_mode = 3
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -160.0
+offset_top = -210.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Play Button" parent="HUD/Control" unique_id=1800811398 instance=ExtResource("50_2daye")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -175.0
 offset_top = -176.0
-offset_right = 161.0
+offset_right = 176.0
 offset_bottom = -53.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -4182,7 +4268,7 @@ alignment = 1
 icon_alignment = 0
 resize_border = true
 
-[node name="Mover" type="Node2D" parent="HUD/Play Button" unique_id=340262385 node_paths=PackedStringArray("target")]
+[node name="Mover" type="Node2D" parent="HUD/Control/Play Button" unique_id=340262385 node_paths=PackedStringArray("target")]
 script = ExtResource("11_h1bgf")
 target = NodePath("..")
 moves = true
@@ -4441,6 +4527,7 @@ visible = false
 [connection signal="pressed" from="HUD/Bed Window/Bed/VBoxContainer/Morning" to="Schedule" method="sleep_until_morning"]
 [connection signal="pressed" from="HUD/Bed Window/Bed/VBoxContainer/Eight" to="Schedule" method="sleep_eight"]
 [connection signal="pressed" from="HUD/Fullscreen Button" to="Main" method="toggle_fullscreen"]
+[connection signal="pressed" from="HUD/OptionsMenu/Border/MarginContainer/Fill/MarginContainer/VBoxContainer/Credits" to="HUD/Credits Panel" method="toggle"]
 [connection signal="pressed" from="HUD/OptionsMenu/Border/MarginContainer/Fill/MarginContainer/VBoxContainer/Die" to="Main" method="stuck"]
 [connection signal="pressed" from="HUD/OptionsMenu/Border/MarginContainer/Fill/MarginContainer/VBoxContainer/Die" to="HUD/OptionsMenu" method="toggle"]
 [connection signal="pressed" from="HUD/OptionsMenu/Border/MarginContainer/Fill/MarginContainer/VBoxContainer/Quit" to="Main" method="save_and_quit"]
