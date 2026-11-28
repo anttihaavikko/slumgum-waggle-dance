@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="1_6dtsg"]
 [ext_resource type="Script" uid="uid://b6wi31avwrvcy" path="res://_Starter/Scripts/face.gd" id="1_hsvtw"]
 [ext_resource type="Texture2D" uid="uid://b86g0fd25ahdx" path="res://_Starter/Sprites/mouth.png" id="2_1a1d3"]
+[ext_resource type="Texture2D" uid="uid://cm61jmuipnr7" path="res://Sprites/eyebrow.png" id="4_yp0oe"]
 
 [node name="Face" type="Node2D" unique_id=1240513132 node_paths=PackedStringArray("left_eye", "right_eye", "wrapper", "blushes", "extra_eyes", "mouth", "opened_mouth", "left_pupil", "right_pupil")]
 script = ExtResource("1_hsvtw")
@@ -93,3 +94,15 @@ self_modulate = Color(0, 0, 0, 1)
 position = Vector2(0, 7)
 scale = Vector2(0.024201388, 0.024201388)
 texture = ExtResource("1_6dtsg")
+
+[node name="Brow Left" type="Sprite2D" parent="Wrapper" unique_id=425305641]
+self_modulate = Color(1, 0.7294118, 0.28627452, 1)
+position = Vector2(-11.422992, -17.83011)
+scale = Vector2(0.16950458, 0.16950458)
+texture = ExtResource("4_yp0oe")
+
+[node name="Brow Right" type="Sprite2D" parent="Wrapper" unique_id=2027183031]
+self_modulate = Color(1, 0.7294118, 0.28627452, 1)
+position = Vector2(12, -18)
+scale = Vector2(0.16950458, 0.16950458)
+texture = ExtResource("4_yp0oe")
