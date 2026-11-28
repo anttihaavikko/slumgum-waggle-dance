@@ -1,16 +1,9 @@
 class_name Bee extends Node2D
 
-# slumgum scout
-# waggle dance
-# waltz
-#
 # oil press etc
-# hats
 # crab spiders
 # beewolves (wasp)
 # songs
-# more huts
-# more obelisks
 #
 # speed boost
 #
