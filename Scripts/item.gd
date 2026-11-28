@@ -40,7 +40,8 @@ enum Id {
 	EyeShrike,
 	RelicInventory,
 	EggDefender,
-	EggPolymorph
+	EggPolymorph,
+	RelicAmmo
 }
 
 var data: ItemData

@@ -18,6 +18,10 @@ func update(_delta: float):
 	align()
 	if Input.is_action_just_pressed("primary") and can_shoot and can_swing():
 		var ammo = get_ammo()
+		var extra_cooldown := 0.0
+		if ammo < 1 and Main.singleton.bee.infinite_ammo:
+			ammo = Item.Id.Seed
+			extra_cooldown = 0.75
 		if ammo < 1:
 			SoundEffects.singleton.add(44, global_position, 1)
 			Main.pop("NO AMMO!")
@@ -52,7 +56,7 @@ func update(_delta: float):
 					hit.root.hurt(ammo_types.find(ammo) + 1, p)
 		await get_tree().create_timer(0.1).timeout
 		line.hide()
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.1 + extra_cooldown).timeout
 		can_shoot = true
 
 func toggle(state: bool):

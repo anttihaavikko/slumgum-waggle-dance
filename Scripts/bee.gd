@@ -60,6 +60,7 @@ var charge_volume = MovingValue.new(0, 10)
 var can_dash := false
 var can_hover := false
 var time := 0.0
+var infinite_ammo := false
 
 var current: Equipment
 

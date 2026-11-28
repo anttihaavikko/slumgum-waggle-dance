@@ -48,7 +48,7 @@ var started := false
 var death_save := false
 var inventory_size := 7
 
-var all_relics := [Item.Id.RelicEnergy, Item.Id.RelicHealth, Item.Id.RelicInventory]
+var all_relics := [Item.Id.RelicEnergy, Item.Id.RelicHealth, Item.Id.RelicInventory, Item.Id.RelicAmmo]
 var all_eggs := [Item.Id.Egg, Item.Id.EggDamage]
 
 static var singleton: Main = null
@@ -226,11 +226,14 @@ func evaluate_stats():
 	bee.can_dash = false
 	bee.can_hover = false
 	free_platforms = false
+	bee.infinite_ammo = false
 	for piece in builder.built_pieces:
 		if piece is not Station: continue
 		if piece.identifier == BuildPiece.Id.Totem:
 			for i: Item in piece.inputs:
 				if not i: continue
+				if i.data.item_id == Item.Id.RelicAmmo:
+					bee.infinite_ammo = true
 				if i.data.item_id == Item.Id.RelicEnergy:
 					energy += 10
 				if i.data.item_id == Item.Id.RelicHealth:

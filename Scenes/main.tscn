@@ -117,6 +117,7 @@
 [ext_resource type="Texture2D" uid="uid://2qv4rybi72g8" path="res://Sprites/paint.png" id="43_nay3j"]
 [ext_resource type="Script" uid="uid://bshomi1sce5uq" path="res://Scripts/painter.gd" id="43_ovafv"]
 [ext_resource type="AudioStream" uid="uid://crg8tkgjgay4o" path="res://Sounds/blip.wav" id="43_ve7nm"]
+[ext_resource type="Texture2D" uid="uid://dbr0igmiqebxq" path="res://Sprites/infinite_ammo.png" id="44_6ecqq"]
 [ext_resource type="AudioStream" uid="uid://c1dphchr5r050" path="res://Sounds/no.wav" id="44_sbvnb"]
 [ext_resource type="AudioStream" uid="uid://cchb2hxbr1v2w" path="res://Sounds/nothing.wav" id="45_sbvnb"]
 [ext_resource type="Texture2D" uid="uid://mxcvq0svo6pu" path="res://Sprites/core.png" id="46_aok0f"]
@@ -781,6 +782,36 @@ sprite = ExtResource("42_8lmbg")
 description = "(Unfertilized egg) of a queen (bee). Store it inside a (queen cup) and it will make your (equipped stinger) transform any (hit items) to another item."
 hold_offset = -52.0
 custom_prefab = SubResource("PackedScene_8lmbg")
+metadata/_custom_type_script = "uid://0x44vjlq1u52"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yv31h"]
+radius = 174.72
+
+[sub_resource type="PackedScene" id="PackedScene_6ecqq"]
+_bundled = {
+"base_scene": 0,
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(295608567)],
+"names": PackedStringArray("Relic Pickup", "Sprite2D", "texture", "CollisionPolygon2D", "polygon", "CollisionShape2D", "shape"),
+"node_count": 4,
+"node_ids": PackedInt32Array(1139630903, 929980930, 734810126, 2065663725),
+"node_paths": [NodePath("."), NodePath("."), NodePath("./Area2D")],
+"nodes": PackedInt32Array(-1, -1, 2147483647, 0, -1, 0, 0, 1073741824, -1, 2147483647, 262145, -1, 1, 2, 1, 0, 1073741825, -1, 2147483647, 524291, -1, 1, 4, 2, 0, 1073741826, -1, 2147483647, 262149, -1, 1, 6, 3, 0),
+"variants": [ExtResource("6_536cc"), ExtResource("24_tctli"), PackedVector2Array(-39, -86, 40, -87, 96, -31, 96, 42, 43, 94, -41, 95, -90, 41, -85, -41), SubResource("CircleShape2D_yv31h")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_hapm4"]
+script = ExtResource("3_cbgmd")
+item_id = 40
+stack_size = 1
+title = "Ammo Relic"
+sprite = ExtResource("44_6ecqq")
+description = "A (relic) of a tribe of (gentle giants). This one (grants) you (infinite ammo) for your (blowpipe), though with an (increased) shot (delay)."
+hold_offset = -55.0
+custom_prefab = SubResource("PackedScene_6ecqq")
 metadata/_custom_type_script = "uid://0x44vjlq1u52"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gsvbx"]
@@ -1781,7 +1812,7 @@ metadata/_custom_type_script = "uid://b0fr17vp8abvx"
 
 [node name="ItemManager" type="Node" parent="." unique_id=1772976029]
 script = ExtResource("2_3pmx8")
-items = Array[ExtResource("3_cbgmd")]([SubResource("Resource_1w6v2"), SubResource("Resource_u50mg"), SubResource("Resource_kqrg6"), SubResource("Resource_nwwfm"), SubResource("Resource_s8vy0"), SubResource("Resource_tab3y"), SubResource("Resource_wl4bb"), SubResource("Resource_ihvwq"), SubResource("Resource_6h1fc"), SubResource("Resource_vxl7x"), SubResource("Resource_at123"), SubResource("Resource_gmdny"), SubResource("Resource_55idt"), SubResource("Resource_87bhu"), SubResource("Resource_33qc4"), SubResource("Resource_e6rcu"), SubResource("Resource_p4gyq"), SubResource("Resource_32dfi"), SubResource("Resource_uqfw5"), SubResource("Resource_cf2bd"), SubResource("Resource_metco"), SubResource("Resource_hfu3o"), SubResource("Resource_adgm5"), SubResource("Resource_rtmaq"), SubResource("Resource_32yv2"), SubResource("Resource_85qtq"), SubResource("Resource_8d8ul"), SubResource("Resource_rnjsd"), SubResource("Resource_82fq1"), SubResource("Resource_xji1d"), SubResource("Resource_6im2o"), SubResource("Resource_ltyjx"), SubResource("Resource_xnck3"), SubResource("Resource_ffxd5"), SubResource("Resource_s2nl6"), SubResource("Resource_ddyu8"), SubResource("Resource_e104q"), SubResource("Resource_refj4"), SubResource("Resource_e80kf"), SubResource("Resource_k7w2v")])
+items = Array[ExtResource("3_cbgmd")]([SubResource("Resource_1w6v2"), SubResource("Resource_u50mg"), SubResource("Resource_kqrg6"), SubResource("Resource_nwwfm"), SubResource("Resource_s8vy0"), SubResource("Resource_tab3y"), SubResource("Resource_wl4bb"), SubResource("Resource_ihvwq"), SubResource("Resource_6h1fc"), SubResource("Resource_vxl7x"), SubResource("Resource_at123"), SubResource("Resource_gmdny"), SubResource("Resource_55idt"), SubResource("Resource_87bhu"), SubResource("Resource_33qc4"), SubResource("Resource_e6rcu"), SubResource("Resource_p4gyq"), SubResource("Resource_32dfi"), SubResource("Resource_uqfw5"), SubResource("Resource_cf2bd"), SubResource("Resource_metco"), SubResource("Resource_hfu3o"), SubResource("Resource_adgm5"), SubResource("Resource_rtmaq"), SubResource("Resource_32yv2"), SubResource("Resource_85qtq"), SubResource("Resource_8d8ul"), SubResource("Resource_rnjsd"), SubResource("Resource_82fq1"), SubResource("Resource_xji1d"), SubResource("Resource_6im2o"), SubResource("Resource_ltyjx"), SubResource("Resource_xnck3"), SubResource("Resource_ffxd5"), SubResource("Resource_s2nl6"), SubResource("Resource_ddyu8"), SubResource("Resource_e104q"), SubResource("Resource_refj4"), SubResource("Resource_e80kf"), SubResource("Resource_k7w2v"), SubResource("Resource_hapm4")])
 pickup_prefab = ExtResource("6_536cc")
 metadata/_custom_type_script = "uid://cbkdo86lifxj7"
 
