@@ -9,6 +9,7 @@ extends Node
 @export var bars: Array[Control]
 
 func _ready() -> void:
+	logo.show()
 	start_button.pressed.connect(start)
 	hud.hide()
 	await get_tree().process_frame

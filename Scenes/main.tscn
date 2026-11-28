@@ -3523,7 +3523,6 @@ layout_mode = 2
 text = "SLEEP 8 HOURS"
 
 [node name="Box Window" parent="HUD" unique_id=194614062 instance=ExtResource("57_lx3vj")]
-visible = false
 offset_left = 225.0
 offset_top = -371.0
 offset_right = 594.0
@@ -3531,7 +3530,7 @@ offset_bottom = 300.0
 layout_direction = 2
 title = "BOX"
 
-[node name="Box" type="Control" parent="HUD/Box Window" unique_id=1257848854 node_paths=PackedStringArray("inputs", "win")]
+[node name="Box" type="Control" parent="HUD/Box Window" unique_id=1257848854 node_paths=PackedStringArray("inputs", "win", "mouse_help", "pad_help")]
 layout_mode = 1
 anchor_left = 0.5
 anchor_top = 0.467
@@ -3546,6 +3545,8 @@ mouse_filter = 2
 script = ExtResource("38_kqrg6")
 inputs = NodePath("Inputs")
 win = NodePath("..")
+mouse_help = NodePath("Box Controls")
+pad_help = NodePath("Box Controls Pad")
 
 [node name="Inputs" type="HBoxContainer" parent="HUD/Box Window/Box" unique_id=1449105974 node_paths=PackedStringArray("manager")]
 layout_mode = 0
@@ -3557,6 +3558,49 @@ mouse_filter = 2
 script = ExtResource("19_hibaj")
 slot_prefab = ExtResource("20_hibaj")
 manager = NodePath("../../../../ItemManager")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/Box Window/Box" unique_id=2063859547]
+layout_mode = 0
+offset_left = 46.5
+offset_top = 158.0
+offset_right = 351.5
+offset_bottom = 352.0
+
+[node name="Box Controls" type="RichTextLabel" parent="HUD/Box Window/Box" unique_id=1631530240]
+visible = false
+layout_mode = 0
+offset_left = 46.5
+offset_top = 185.0
+offset_right = 358.5
+offset_bottom = 640.0
+theme = ExtResource("36_hdf80")
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[img=30]res://_Starter/Sprites/mouse_click.png[/img] pick/place
+ [img=30]res://_Starter/Sprites/mouse_right.png[/img] pick one
+ SHIFT+[img=30]res://_Starter/Sprites/mouse_click.png[/img] auto move"
+vertical_alignment = 2
+
+[node name="Box Controls Pad" type="RichTextLabel" parent="HUD/Box Window/Box" unique_id=1693537570]
+visible = false
+layout_mode = 0
+offset_left = 46.5
+offset_top = 173.0
+offset_right = 366.5
+offset_bottom = 641.0
+theme = ExtResource("36_hdf80")
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[img=30]res://Sprites/a_btn.png[/img] pick/place
+[img=30]res://Sprites/lb.png[/img] pick one
+[img=30]res://Sprites/rb.png[/img] auto move"
+vertical_alignment = 2
 
 [node name="Converter Win" parent="HUD" unique_id=1865505689 instance=ExtResource("57_lx3vj")]
 visible = false
@@ -4006,6 +4050,7 @@ icon = ExtResource("121_rlvdk")
 icon_alignment = 1
 
 [node name="Logo" type="TextureRect" parent="HUD" unique_id=1012362808]
+visible = false
 material = SubResource("ShaderMaterial_n2cpk")
 anchors_preset = 8
 anchor_left = 0.5
@@ -4267,6 +4312,7 @@ text = "[wave] Antti Haavikko presents"
 scroll_active = false
 
 [node name="OptionsMenu" parent="HUD" unique_id=292896132 node_paths=PackedStringArray("extra_panel", "cam") instance=ExtResource("241_jmisg")]
+visible = false
 extra_panel = NodePath("../Credits Panel")
 cam = NodePath("../../Bee/Body/Main Camera")
 
@@ -4355,6 +4401,7 @@ anchor_bottom = 1.0
 offset_top = -210.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 
 [node name="Play Button" parent="HUD/Control" unique_id=1800811398 instance=ExtResource("50_2daye")]
 layout_mode = 1

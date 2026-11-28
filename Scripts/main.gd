@@ -46,6 +46,7 @@ var relic_pool: Array[Item.Id] = []
 var egg_pool: Array[Item.Id] = []
 var started := false
 var death_save := false
+var inventory_size := 7
 
 var all_relics := [Item.Id.RelicEnergy, Item.Id.RelicHealth, Item.Id.RelicInventory]
 var all_eggs := [Item.Id.Egg, Item.Id.EggDamage]
@@ -221,7 +222,7 @@ func evaluate_stats():
 	stinger.deflects = false
 	var health := 10
 	var energy := 30 if sleep_buff > 0 else 20
-	var inventory_size := 7
+	inventory_size = 7
 	bee.can_dash = false
 	bee.can_hover = false
 	free_platforms = false

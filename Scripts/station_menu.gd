@@ -9,6 +9,8 @@ class_name StationMenu extends Control
 @export var tailor: Tailor
 @export var input_label: RichTextLabel
 @export var output_label: RichTextLabel
+@export var mouse_help: Control
+@export var pad_help: Control
 
 var initialized: bool
 var station: Station
@@ -45,6 +47,9 @@ func _process(_delta) -> void:
 			if tailor.preview.craft_button.visible: tailor.preview.craft()
 	if visible and Input.is_action_just_pressed("interact"):
 		if focused_slot: focused_slot.pick(focused_inventory, false)
+		move_held_with_pad()
+	if visible and Input.is_action_just_pressed("alt"):
+		if focused_slot: focused_slot.pick(focused_inventory, true)
 		move_held_with_pad()
 	if visible and Input.is_action_just_pressed("cancel"):
 		close()
@@ -86,6 +91,9 @@ func open(source: Station):
 		Main.singleton.station.close()
 	if crafter: crafter.open()
 	if tailor: tailor.open()
+	var pad := Main.singleton.input_detection.using_pad
+	if mouse_help: mouse_help.visible = not pad
+	if pad_help: pad_help.visible = pad
 	Main.singleton.options.can_toggle = false
 	station = source
 	Main.singleton.station = self
@@ -131,7 +139,8 @@ func cycle(x: int, y: int):
 	if focused_slot: focused_slot.mark_for_pad(false)
 	if y < 0: focused_inventory = get_next_inventory(-1)
 	if y > 0: focused_inventory = get_next_inventory(1)
-	var slots = focused_inventory.slots.size() if focused_inventory.slots[0].in_bar else station.slots
+	if not focused_inventory: return
+	var slots = Main.singleton.inventory_size if focused_inventory.slots[0].in_bar else station.slots
 	focused_slot_index = ((focused_slot_index + x) + slots) % slots
 	focused_slot = focused_inventory.slots[focused_slot_index]
 	focused_slot.mark_for_pad(true)
