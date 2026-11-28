@@ -50,8 +50,8 @@ func toggled(state: bool):
 		extra_panel.toggle()
 
 func changed(_val):
-	AudioServer.set_bus_volume_linear(1, music.value * 2)
-	AudioServer.set_bus_volume_linear(2, sounds.value * 2)
+	AudioServer.set_bus_volume_linear(1, music.value * 1.25)
+	AudioServer.set_bus_volume_linear(2, sounds.value * 1.25)
 	get_tree().root.content_scale_factor = scaler.value
 	if cam: cam.zoom = get_camera_zoom()
 	data.music = music.value
