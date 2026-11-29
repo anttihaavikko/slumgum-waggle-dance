@@ -4,7 +4,6 @@ class_name Bee extends Node2D
 # crab spiders
 # beewolves (wasp)
 # songs
-# roof huts
 #
 # speed boost
 # better movement

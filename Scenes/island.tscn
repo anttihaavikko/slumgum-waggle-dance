@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://brqnk0cn7n76m" path="res://Scenes/obelisk3.tscn" id="13_ts47d"]
 [ext_resource type="PackedScene" uid="uid://blvo0p8jkb7oq" path="res://Scenes/obelisk4.tscn" id="14_nbdts"]
 [ext_resource type="PackedScene" uid="uid://bfkl6iiuehhcc" path="res://Scenes/obelisk5.tscn" id="15_87y82"]
+[ext_resource type="PackedScene" uid="uid://8rv41x5vw73d" path="res://Scenes/obelisk6.tscn" id="17_mgtah"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b640e"]
 radius = 100.0
@@ -49,7 +50,7 @@ dungeons = [NodePath("Dungeon1"), NodePath("Dungeon2"), NodePath("Dungeon3"), No
 start_area = NodePath("Start Area")
 spawners = Array[PackedScene]([ExtResource("7_5ec47")])
 ground_check = NodePath("Ground Check")
-hinters = Array[PackedScene]([ExtResource("8_mgtah"), ExtResource("12_ue62x"), ExtResource("13_ts47d"), ExtResource("14_nbdts"), ExtResource("15_87y82")])
+hinters = Array[PackedScene]([ExtResource("8_mgtah"), ExtResource("12_ue62x"), ExtResource("13_ts47d"), ExtResource("14_nbdts"), ExtResource("15_87y82"), ExtResource("17_mgtah")])
 bg_parallax = NodePath("Parallax2D")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1719393640]
