@@ -184,6 +184,9 @@ func load():
 	bee.health.hp = max(data.health, 1)
 	bee.teleport_to(Vector2(data.x, data.y))
 
+	if not data.created_hats: data.created_hats = []
+	if not data.hat_parts: data.hat_parts = ["", "", "", ""]
+
 	for i in data.inventory.size():
 		var dat = data.inventory[i]
 		if not dat: continue

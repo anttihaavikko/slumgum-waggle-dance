@@ -44,6 +44,7 @@ func toggled(state: bool):
 		music.grab_focus()
 	if not state:
 		get_viewport().gui_release_focus()
+		saver.save(data)
 	if not state: await get_tree().create_timer(duration).timeout
 	container.visible = state
 	if extra_panel and extra_panel.open:
