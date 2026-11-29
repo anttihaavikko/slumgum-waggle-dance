@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d3fym6pppjb0b"]
+
+[ext_resource type="PackedScene" uid="uid://cg16xm21ar1yy" path="res://Scenes/hut.tscn" id="1_8v60r"]
+[ext_resource type="Texture2D" uid="uid://4cwe6s3ean1m" path="res://Sprites/hut_roof.png" id="2_n500s"]
+
+[node name="Hut" unique_id=1652198801 instance=ExtResource("1_8v60r")]
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" parent_id_path=PackedInt32Array(1162483288) index="1" unique_id=994722805]
+position = Vector2(-13, 1)
+polygon = PackedVector2Array(-208, -1542, -108, -1528, -103, -1425, 1226, -1421, 1231, -1530, 1359, -1533, 568, -2080)
+
+[node name="Sprite2D3" type="Sprite2D" parent="." index="8" unique_id=2026543704]
+position = Vector2(110, -1554.0001)
+scale = Vector2(2.7709188, 2.7709188)
+texture = ExtResource("2_n500s")
