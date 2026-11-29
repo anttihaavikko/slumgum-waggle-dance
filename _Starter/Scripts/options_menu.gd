@@ -66,7 +66,6 @@ func get_camera_zoom() -> Vector2:
 func button_toggle():
 	if not can_toggle: return
 	super.toggle()
-	saver.save(data)
 
 func _input(_event):
 	if Input.is_action_just_pressed(toggle_action):
