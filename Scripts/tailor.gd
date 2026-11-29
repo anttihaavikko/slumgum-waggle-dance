@@ -28,7 +28,9 @@ func hide_undiscovered():
 
 func open():
 	hide_undiscovered()
-	index = buttons.find(buttons.filter(func (b): return b.visible)[0])
+	var filtered := buttons.filter(func (b): return b.visible)
+	if filtered.size() == 0: return
+	index = buttons.find(filtered[0])
 	press(recipes[index], buttons[index], index)
 
 func focus_next_button(dir: int):

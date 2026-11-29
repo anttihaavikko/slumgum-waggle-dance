@@ -19,7 +19,7 @@ class_name Main extends Node
 @export var hat: Hat
 @export var tailor: Tailor
 
-var debug_start := false
+var debug_start := true
 var station: StationMenu
 var bee: Bee
 var flowers: Array[Flower] = []

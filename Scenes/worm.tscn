@@ -173,4 +173,10 @@ scale = Vector2(3.4840617, 3.4840617)
 [node name="Mouth" parent="Head/Face/Wrapper" parent_id_path=PackedInt32Array(1240513132, 149350154) index="4" unique_id=1401642646]
 visible = false
 
+[node name="Brow Left" parent="Head/Face/Wrapper" parent_id_path=PackedInt32Array(1240513132, 149350154) index="6" unique_id=425305641]
+visible = false
+
+[node name="Brow Right" parent="Head/Face/Wrapper" parent_id_path=PackedInt32Array(1240513132, 149350154) index="7" unique_id=2027183031]
+visible = false
+
 [editable path="Head/Face"]
