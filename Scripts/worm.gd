@@ -34,7 +34,7 @@ func spit():
 	if target is BeeBody and not target.bee.health.is_alive(): return
 	SoundEffects.singleton.add(15, head.global_position)
 	spit_effect.emitting = true
-	cooldown = 1.0
+	cooldown = 2.0
 	var s = spit_prefab.instantiate() as Spit
 	add_child(s)
 	s.global_position = spit_spot.global_position
