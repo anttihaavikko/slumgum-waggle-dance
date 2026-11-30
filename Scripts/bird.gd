@@ -71,8 +71,9 @@ func swipe(dir: float):
 func hurt(amount: int, pos: Vector2):
 	life -= amount
 	var dir := pos - body.global_position
-	Effects.singleton.add(8, pos + dir.normalized() * 50)
+	Effects.singleton.add_many([7, 8], pos + dir.normalized() * 50)
 	SoundEffects.singleton.add(40, body.global_position, 1.5)
+	Main.shake(20, 0.2)
 	if life <= 0:
 		Effects.singleton.add_many([1, 7, 8, 12], body.global_position)
 		SoundEffects.singleton.add_many([38, 39], body.global_position, 2)
