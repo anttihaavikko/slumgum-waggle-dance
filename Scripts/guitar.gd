@@ -102,6 +102,7 @@ func check_songs():
 		teleport_to("red")
 		return
 	if check(notes, "BEAD"):
+		Main.singleton.inventory.add_item(Item.Id.Bead, 1)
 		return
 	if check(notes, "BACG"):
 		teleport_to("home")

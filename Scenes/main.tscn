@@ -814,6 +814,14 @@ hold_offset = -55.0
 custom_prefab = SubResource("PackedScene_6ecqq")
 metadata/_custom_type_script = "uid://0x44vjlq1u52"
 
+[sub_resource type="Resource" id="Resource_6ecqq"]
+script = ExtResource("3_cbgmd")
+item_id = 41
+title = "Bead"
+sprite = ExtResource("12_gt3je")
+description = "A (shiny mineral) stone. Pretty but (probably useless)."
+metadata/_custom_type_script = "uid://0x44vjlq1u52"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gsvbx"]
 shader = ExtResource("15_k12tt")
 shader_parameter/amount = 10.0
@@ -1426,7 +1434,7 @@ recipe = Dictionary[int, int]({
 })
 metadata/_custom_type_script = "uid://dlnqjbx3tiun"
 
-[sub_resource type="Resource" id="Resource_6ecqq"]
+[sub_resource type="Resource" id="Resource_hku2t"]
 script = ExtResource("246_gckwj")
 title = "Green String"
 slot = 1
@@ -1812,7 +1820,7 @@ metadata/_custom_type_script = "uid://b0fr17vp8abvx"
 
 [node name="ItemManager" type="Node" parent="." unique_id=1772976029]
 script = ExtResource("2_3pmx8")
-items = Array[ExtResource("3_cbgmd")]([SubResource("Resource_1w6v2"), SubResource("Resource_u50mg"), SubResource("Resource_kqrg6"), SubResource("Resource_nwwfm"), SubResource("Resource_s8vy0"), SubResource("Resource_tab3y"), SubResource("Resource_wl4bb"), SubResource("Resource_ihvwq"), SubResource("Resource_6h1fc"), SubResource("Resource_vxl7x"), SubResource("Resource_at123"), SubResource("Resource_gmdny"), SubResource("Resource_55idt"), SubResource("Resource_87bhu"), SubResource("Resource_33qc4"), SubResource("Resource_e6rcu"), SubResource("Resource_p4gyq"), SubResource("Resource_32dfi"), SubResource("Resource_uqfw5"), SubResource("Resource_cf2bd"), SubResource("Resource_metco"), SubResource("Resource_hfu3o"), SubResource("Resource_adgm5"), SubResource("Resource_rtmaq"), SubResource("Resource_32yv2"), SubResource("Resource_85qtq"), SubResource("Resource_8d8ul"), SubResource("Resource_rnjsd"), SubResource("Resource_82fq1"), SubResource("Resource_xji1d"), SubResource("Resource_6im2o"), SubResource("Resource_ltyjx"), SubResource("Resource_xnck3"), SubResource("Resource_ffxd5"), SubResource("Resource_s2nl6"), SubResource("Resource_ddyu8"), SubResource("Resource_e104q"), SubResource("Resource_refj4"), SubResource("Resource_e80kf"), SubResource("Resource_k7w2v"), SubResource("Resource_hapm4")])
+items = Array[ExtResource("3_cbgmd")]([SubResource("Resource_1w6v2"), SubResource("Resource_u50mg"), SubResource("Resource_kqrg6"), SubResource("Resource_nwwfm"), SubResource("Resource_s8vy0"), SubResource("Resource_tab3y"), SubResource("Resource_wl4bb"), SubResource("Resource_ihvwq"), SubResource("Resource_6h1fc"), SubResource("Resource_vxl7x"), SubResource("Resource_at123"), SubResource("Resource_gmdny"), SubResource("Resource_55idt"), SubResource("Resource_87bhu"), SubResource("Resource_33qc4"), SubResource("Resource_e6rcu"), SubResource("Resource_p4gyq"), SubResource("Resource_32dfi"), SubResource("Resource_uqfw5"), SubResource("Resource_cf2bd"), SubResource("Resource_metco"), SubResource("Resource_hfu3o"), SubResource("Resource_adgm5"), SubResource("Resource_rtmaq"), SubResource("Resource_32yv2"), SubResource("Resource_85qtq"), SubResource("Resource_8d8ul"), SubResource("Resource_rnjsd"), SubResource("Resource_82fq1"), SubResource("Resource_xji1d"), SubResource("Resource_6im2o"), SubResource("Resource_ltyjx"), SubResource("Resource_xnck3"), SubResource("Resource_ffxd5"), SubResource("Resource_s2nl6"), SubResource("Resource_ddyu8"), SubResource("Resource_e104q"), SubResource("Resource_refj4"), SubResource("Resource_e80kf"), SubResource("Resource_k7w2v"), SubResource("Resource_hapm4"), SubResource("Resource_6ecqq")])
 pickup_prefab = ExtResource("6_536cc")
 metadata/_custom_type_script = "uid://cbkdo86lifxj7"
 
@@ -3489,7 +3497,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 script = ExtResource("245_tl5jb")
-recipes = Array[ExtResource("246_gckwj")]([SubResource("Resource_tl5jb"), SubResource("Resource_ic5ri"), SubResource("Resource_rwfnq"), SubResource("Resource_gckwj"), SubResource("Resource_h186a"), SubResource("Resource_wtlgf"), SubResource("Resource_dorq1"), SubResource("Resource_ugo8c"), SubResource("Resource_mv3pa"), SubResource("Resource_lpg44"), SubResource("Resource_x8wul"), SubResource("Resource_yv31h"), SubResource("Resource_6ecqq"), SubResource("Resource_if84k"), SubResource("Resource_xy8ya"), SubResource("Resource_m7bcm"), SubResource("Resource_nh8i1"), SubResource("Resource_gxnpd"), SubResource("Resource_saeuq"), SubResource("Resource_u7f2x"), SubResource("Resource_nf1h2"), SubResource("Resource_npckp"), SubResource("Resource_y1gki"), SubResource("Resource_x8pim"), SubResource("Resource_eoht1"), SubResource("Resource_vu6bj"), SubResource("Resource_bhiq7"), SubResource("Resource_wrxlp"), SubResource("Resource_wlyrk")])
+recipes = Array[ExtResource("246_gckwj")]([SubResource("Resource_tl5jb"), SubResource("Resource_ic5ri"), SubResource("Resource_rwfnq"), SubResource("Resource_gckwj"), SubResource("Resource_h186a"), SubResource("Resource_wtlgf"), SubResource("Resource_dorq1"), SubResource("Resource_ugo8c"), SubResource("Resource_mv3pa"), SubResource("Resource_lpg44"), SubResource("Resource_x8wul"), SubResource("Resource_yv31h"), SubResource("Resource_hku2t"), SubResource("Resource_if84k"), SubResource("Resource_xy8ya"), SubResource("Resource_m7bcm"), SubResource("Resource_nh8i1"), SubResource("Resource_gxnpd"), SubResource("Resource_saeuq"), SubResource("Resource_u7f2x"), SubResource("Resource_nf1h2"), SubResource("Resource_npckp"), SubResource("Resource_y1gki"), SubResource("Resource_x8pim"), SubResource("Resource_eoht1"), SubResource("Resource_vu6bj"), SubResource("Resource_bhiq7"), SubResource("Resource_wrxlp"), SubResource("Resource_wlyrk")])
 button_prefab = ExtResource("50_2daye")
 preview = NodePath("../../../../../../Preview Window/Preview")
 scroller = NodePath("../../..")

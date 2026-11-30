@@ -41,7 +41,8 @@ enum Id {
 	RelicInventory,
 	EggDefender,
 	EggPolymorph,
-	RelicAmmo
+	RelicAmmo,
+	Bead
 }
 
 var data: ItemData
