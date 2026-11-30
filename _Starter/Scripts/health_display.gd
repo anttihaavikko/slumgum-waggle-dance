@@ -11,6 +11,8 @@ class_name HealthDisplay extends Control
 @export var empty_scale: Vector2 = Vector2(0, 1)
 @export var animated := true
 
+signal changed
+
 var hp: int:
 	set(val):
 		hp = val
@@ -21,9 +23,11 @@ func _ready() -> void:
 
 func hurt(amount: int) -> void:
 	hp = max(hp - amount, 0)
+	changed.emit()
 
 func heal(amount: int) -> void:
 	hp = min(hp + amount, max_hp)
+	changed.emit()
 
 func is_alive() -> bool:
 	return hp > 0

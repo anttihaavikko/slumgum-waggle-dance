@@ -4,7 +4,9 @@ enum DoorType {
 	None = -1,
 	Music,
 	Flip,
-	Bird
+	Bird,
+	Energy,
+	Life
 }
 
 @export var door: Door

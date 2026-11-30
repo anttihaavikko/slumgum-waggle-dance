@@ -88,6 +88,8 @@ func _ready() -> void:
 	# inventory.add_item(Item.Id.Wax, 20)
 	add_console_commands()
 	double_tap.triggered.connect(double_tapped)
+	health.changed.connect(health_changed)
+	energy.changed.connect(energy_changed)
 
 	# print(OS.get_data_dir())
 	# print(Main.singleton.data.inventory)
@@ -121,6 +123,18 @@ func double_tapped(action: String):
 	var dir = Vector2.RIGHT if action == "right" else Vector2.LEFT
 	body.apply_impulse(dir * 3000, Vector2(0, 100).rotated(body.rotation))
 	body.apply_torque_impulse(dir.x * 10000)
+
+func health_changed():
+	if health.hp == 1:
+		Main.singleton.open_doors(Hut.DoorType.Life, -1)
+	else:
+		Main.singleton.close_doors(Hut.DoorType.Life)
+
+func energy_changed():
+	if energy.hp >= 21:
+		Main.singleton.open_doors(Hut.DoorType.Energy, -1)
+	else:
+		Main.singleton.close_doors(Hut.DoorType.Energy)
 
 func add_console_commands():
 	# if LimboConsole._commands.has("give"): return
