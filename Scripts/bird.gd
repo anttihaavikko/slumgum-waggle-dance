@@ -19,6 +19,7 @@ var max_life := 30
 var life := max_life
 var leaving := false
 var species_index := 0
+var guts := [Item.Id.Guts, Item.Id.GutsDark, Item.Id.GutsDark, Item.Id.Guts]
 
 func _ready() -> void:
 	target = Main.singleton.bee.body
@@ -85,4 +86,7 @@ func hurt(amount: int, pos: Vector2):
 		var eye = Main.spawn_item(Item.Id.EyeRobin + species_index, body.global_position)
 		eye.rotate(randf() * TAU)
 		eye.call_deferred("launch", 2.5)
+		var gut = Main.spawn_item(guts[species_index], body.global_position)
+		gut.rotate(randf() * TAU)
+		gut.call_deferred("launch", 2.5)
 		queue_free()

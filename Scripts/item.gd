@@ -42,7 +42,10 @@ enum Id {
 	EggDefender,
 	EggPolymorph,
 	RelicAmmo,
-	Bead
+	Bead,
+	Guts,
+	GutsDark,
+	GutsGreen
 }
 
 var data: ItemData
