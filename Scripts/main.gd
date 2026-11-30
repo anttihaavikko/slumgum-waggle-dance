@@ -48,8 +48,20 @@ var started := false
 var death_save := false
 var inventory_size := 7
 
-var all_relics := [Item.Id.RelicEnergy, Item.Id.RelicHealth, Item.Id.RelicInventory, Item.Id.RelicAmmo]
-var all_eggs := [Item.Id.Egg, Item.Id.EggDamage]
+var all_relics := [
+	Item.Id.RelicEnergy,
+	Item.Id.RelicHealth,
+	Item.Id.RelicInventory,
+	Item.Id.RelicAmmo
+]
+var all_eggs := [
+	Item.Id.Egg,
+	Item.Id.Egg,
+	Item.Id.Egg,
+	Item.Id.EggDamage,
+	Item.Id.EggDefender,
+	Item.Id.EggPolymorph
+]
 
 static var singleton: Main = null
 
