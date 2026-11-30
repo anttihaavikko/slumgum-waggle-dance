@@ -140,7 +140,7 @@ func get_key_values() -> String:
 	return "(%s), (%s) and (%s)" % values.slice(0, 3)
 
 func get_message() -> String:
-	# return "(Welcome) to your first (shift newbee)! Fly with [img=330]res://Sprites/wasd.png[/img] or [img=90]res://Sprites/l_stick.png[/img] + [img=100]res://Sprites/rt.png[/img], go find some (flowers) and gather (nectar) from them. Be mindful to not run out of (energy)!"
+	# return "You can (throw items) you're holding by pressing [img=90]res://Sprites/t.png[/img] or [img=100]res://Sprites/lb.png[/img]. Why would one (want) to do (such a thing) though?"
 	if event:
 		var msg = event.messages.pop_front()
 		event.step += 1
@@ -186,7 +186,8 @@ func get_message() -> String:
 		"Out (colony bard) has discovered that (music) is a very (powerful) thing. It can (control) many (things) like even our main predators, (birds).",
 		"There are (rumors) circulating around that there are actually (two) different (island) neighbouring this one. How many have you (visited) so far?",
 		"Our colony (key values) are %s. See the (colony guidebook) for more (information) about them." % [get_key_values()],
-		"(Drying rack) is capable of making (wax) from (nectar) and (resin) from (honey). How (versatile) is that?"
+		"(Drying rack) is capable of making (wax) from (nectar) and (resin) from (honey). How (versatile) is that?",
+		"You can (throw items) you're holding by pressing [img=90]res://Sprites/t.png[/img] or [img=100]res://Sprites/lb.png[/img]. Why would one (want) to do (such a thing) though?"
 	].pick_random()
 
 class QueenEvent:
