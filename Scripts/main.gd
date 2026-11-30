@@ -19,7 +19,7 @@ class_name Main extends Node
 @export var hat: Hat
 @export var tailor: Tailor
 
-var debug_start := false
+var debug_start := true
 var station: StationMenu
 var bee: Bee
 var flowers: Array[Flower] = []
@@ -212,6 +212,9 @@ func load():
 	evaluate_stats()
 	bee.energy_left = bee.energy_max
 	update_hat()
+
+func update_options_opening():
+	options.can_toggle = (not station or not station.visible) and not builder.held and not builder.picker.visible
 
 func save():
 	if OS.is_debug_build() and debug_start: return

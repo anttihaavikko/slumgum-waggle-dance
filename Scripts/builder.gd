@@ -100,6 +100,7 @@ func open_menu():
 	preview.show()
 	hide_undiscovered()
 	if Main.singleton.input_detection.using_pad: focus_next(0)
+	Main.singleton.update_options_opening()
 
 func show_preview(idx: int):
 	var data = pieces[idx] as PieceData
@@ -117,6 +118,7 @@ func close():
 	if picker.visible:
 		picker.hide()
 		preview.close()
+		Main.singleton.update_options_opening()
 
 func _process(_delta) -> void:
 	if Input.is_action_just_pressed("interact"):
@@ -163,6 +165,8 @@ func clear():
 		prev_angle = held.rotation
 		held.queue_free()
 		cross.hide()
+		held = null
+		Main.singleton.update_options_opening()
 
 func create(s: int, discard: bool = false):
 	if s == -1: return
@@ -185,6 +189,7 @@ func create(s: int, discard: bool = false):
 	add_child(held)
 	held.rotation = prev_angle
 	held.global_position = get_global_mouse_position()
+	Main.singleton.update_options_opening()
 
 func remove_piece(target: BuildPiece):
 	built_pieces.remove_at(built_pieces.find(target))

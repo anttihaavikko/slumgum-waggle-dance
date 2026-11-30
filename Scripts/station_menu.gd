@@ -84,7 +84,7 @@ func close():
 	Main.singleton.evaluate_stats()
 	can_craft = false
 	await get_tree().create_timer(0.1).timeout
-	Main.singleton.options.can_toggle = true
+	Main.singleton.update_options_opening()
 
 func open(source: Station):
 	if Main.singleton.station:
@@ -94,7 +94,6 @@ func open(source: Station):
 	var pad := Main.singleton.input_detection.using_pad
 	if mouse_help: mouse_help.visible = not pad
 	if pad_help: pad_help.visible = pad
-	Main.singleton.options.can_toggle = false
 	station = source
 	Main.singleton.station = self
 	Main.singleton.inventory.other = inputs
@@ -111,6 +110,7 @@ func open(source: Station):
 
 	update_contents()
 	station.try_convert()
+	Main.singleton.update_options_opening()
 
 	if Main.singleton.input_detection.using_pad:
 		inventories = []
