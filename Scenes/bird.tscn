@@ -189,6 +189,12 @@ scale = Vector2(0.8505026, 0.8505026)
 [node name="Mouth" parent="Beak/LookAtMouse/Face/Wrapper" parent_id_path=PackedInt32Array(1240513132, 149350154) index="4" unique_id=1401642646]
 visible = false
 
+[node name="Brow Left" parent="Beak/LookAtMouse/Face/Wrapper" parent_id_path=PackedInt32Array(1240513132, 149350154) index="6" unique_id=425305641]
+visible = false
+
+[node name="Brow Right" parent="Beak/LookAtMouse/Face/Wrapper" parent_id_path=PackedInt32Array(1240513132, 149350154) index="7" unique_id=2027183031]
+visible = false
+
 [node name="Brow" type="Sprite2D" parent="Beak/LookAtMouse" unique_id=948393551]
 self_modulate = Color(0.3647059, 0.3647059, 0.3647059, 1)
 position = Vector2(24.771606, 145.71631)
