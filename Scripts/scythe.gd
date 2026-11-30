@@ -31,6 +31,9 @@ func update(delta: float):
 							worm_hurt = true
 							o.root.hurt(damage, area.global_position)
 						if o.root is Bird and not bird_hurt:
+							var body := Main.singleton.bee.body
+							var dir := area.get_collision_point(0) - body.global_position
+							body.apply_impulse(-dir.normalized() * 300)
 							bird_hurt = true
 							o.root.hurt(damage, area.global_position)
 					if morphs and o is Pickup:
