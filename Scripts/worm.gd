@@ -28,6 +28,9 @@ func hurt(amount: int, pos: Vector2):
 		SoundEffects.singleton.add_many([38, 39], head.global_position, 2)
 		Effects.singleton.add_many([7, 8], head.global_position)
 		Effects.singleton.add_many([7, 8], (head.global_position + global_position) * 0.5)
+		var gut = Main.spawn_item(Item.Id.GutsGreen, head.global_position)
+		gut.rotate(randf() * TAU)
+		gut.call_deferred("launch", 2.5)
 		queue_free()
 
 func spit():
